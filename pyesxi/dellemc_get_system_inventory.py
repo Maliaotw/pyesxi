@@ -62,9 +62,12 @@ def dellemc_get_system_inventory(idrac_ip,idrac_user,idrac_passwd,idrac_port):
 
 
 if __name__ == '__main__':
+    import os
+
+    # 連線資訊從環境變數讀取，不要寫死在程式碼裡
     dellemc_get_system_inventory(
-        idrac_ip='171.16.1.1',
-        idrac_port='2222',
-        idrac_user='cmdb',
-        idrac_passwd='123456'
-    )()
+        idrac_ip=os.environ['IDRAC_IP'],
+        idrac_port=os.environ.get('IDRAC_PORT', '443'),
+        idrac_user=os.environ['IDRAC_USER'],
+        idrac_passwd=os.environ['IDRAC_PASSWORD'],
+    )
