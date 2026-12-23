@@ -195,6 +195,13 @@ class DellEMC:
 
 
 if __name__ == '__main__':
-    dell_obj = DellEMC(ip='172.16.10.15', user='cmdb', passwd='1qaz@WSX3edc$RFV')
+    import os
+
+    # 連線資訊從環境變數讀取，不要寫死在程式碼裡
+    dell_obj = DellEMC(
+        ip=os.environ['IDRAC_IP'],
+        user=os.environ['IDRAC_USER'],
+        passwd=os.environ['IDRAC_PASSWORD'],
+    )
     print(dell_obj.run())
     dell_obj.racadm.client.close()
